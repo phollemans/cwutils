@@ -67,54 +67,55 @@ import java.util.logging.Level;
  * <p>The <code>CWCFNCReader</code> class reads Java NetCDF accessible
  * datasets and uses the CoastWatch HDF metadata conventions to parse
  * the attribute and variable data.  Only map projected data is supported.
- * The presence of the following global attributes is used to recognize
+ * The presence of the following global attributes (using either the legacy
+ * cw: prefix or the new preferred cw_ prefix) is used to recognize
  * the file as having CoastWatch-specific metadata (see the user's guide
  * metadata appendix for more details on each attribute):</p>
  *
  * <ul>
  *
- *   <li><code>cw:cwhdf_version</code> (string, optional) - The CoastWatch
+ *   <li><code>cw_cwhdf_version</code> (string, optional) - The CoastWatch
  *   HDF metadata version number, defaults to 2.3.  This attribute is highly
- *   recommended so that the <code>cw:et_affine</code> attribute is interpreted
+ *   recommended so that the <code>cw_et_affine</code> attribute is interpreted
  *   correctly. If in doubt, use 3.4.</li>
  *
- *   <li><code>cw:satellite</code> (string, optional) - The satellite name,
+ *   <li><code>cw_satellite</code> (string, optional) - The satellite name,
  *   default is to use the CF <code>source</code> attribute.</li>
  *
- *   <li><code>cw:sensor</code> (string, optional) - The sensor name,
+ *   <li><code>cw_sensor</code> (string, optional) - The sensor name,
  *   default is to use the CF <code>source</code> attribute.</li>
  *
- *   <li><code>cw:origin</code> (string, optional) - The data origin, default
+ *   <li><code>cw_origin</code> (string, optional) - The data origin, default
  *   is to use the CF <code>institution</code> attribute.</li>
  *
- *   <li><code>cw:pass_date</code> (int, REQUIRED) - The single value or array of dates
+ *   <li><code>cw_pass_date</code> (int, REQUIRED) - The single value or array of dates
  *   of data recording (days since Jan 1, 1970).</li>
  *
- *   <li><code>cw:start_time</code> (double, REQUIRED) - The single value or array of
+ *   <li><code>cw_start_time</code> (double, REQUIRED) - The single value or array of
  *   start times of data recording (seconds since 00:00:00 UTC).</li>
  *
- *   <li><code>cw:temporal_extent</code> (double, optional) - The single
+ *   <li><code>cw_temporal_extent</code> (double, optional) - The single
  *   value or array of durations in seconds of data recording.</li>
  *
- *   <li><code>cw:gctp_sys</code> (int, REQUIRED) - The GCTP projection
+ *   <li><code>cw_gctp_sys</code> (int, REQUIRED) - The GCTP projection
  *   system code.</li>
  *
- *   <li><code>cw:gctp_zone</code> (int, REQUIRED) - The GCTP UTM projection
+ *   <li><code>cw_gctp_zone</code> (int, REQUIRED) - The GCTP UTM projection
  *   zone code (can be zero).</li>
  *
- *   <li><code>cw:gctp_parm</code> (double array, REQUIRED) - The array of
+ *   <li><code>cw_gctp_parm</code> (double array, REQUIRED) - The array of
  *   GCTP projection parameters (15).</li>
  *
- *   <li><code>cw:gctp_datum</code> (int, REQUIRED) - The GCTP datum
+ *   <li><code>cw_gctp_datum</code> (int, REQUIRED) - The GCTP datum
  *   code.</li>
  *
- *   <li><code>cw:et_affine</code> (double array, REQUIRED) - The map projection
+ *   <li><code>cw_et_affine</code> (double array, REQUIRED) - The map projection
  *   affine transform.</li>
  *
  * </ul>
  *
- * <p>On a per-variable basis, the <code>cw:fraction_digits</code> and
- * <code>cw:nav_affine</code> attributes are also used if found, but are not
+ * <p>On a per-variable basis, the <code>cw_fraction_digits</code> and
+ * <code>cw_nav_affine</code> attributes are also used if found, but are not
  * required.  Note that if any required or optional attributes are found to
  * have an incorrect data type, the file will not be recognized.</p>
  *
@@ -151,6 +152,57 @@ public class CWCFNCReader
   ////////////////////////////////////////////////////////////
 
   /**
+   * Gets a CoastWatch metadata attribute from the dataset or a variable,
+   * accepting either the {@code cw_} or {@code cw:} prefix.
+   *
+   * <p>The attribute named {@code cw_} followed by the suffix is checked
+   * first. If absent, the attribute named {@code cw:} followed by the
+   * suffix is checked. If both exist, the {@code cw_} attribute takes
+   * precedence.</p>
+   *
+   * <p>When {@code asArray} is {@code false}, the value is converted to
+   * a Java string, primitive array, or wrapped primitive. When
+   * {@code asArray} is {@code true}, the value is returned as a primitive
+   * array: strings are returned as byte arrays, and single-element
+   * arrays are preserved rather than converted to wrapped primitives.</p>
+   *
+   * @param ncVar the variable whose attributes are searched, or {@code null}
+   * to search the dataset's global attributes.
+   * @param suffix the attribute name without the {@code cw_} or
+   * {@code cw:} prefix, for example {@code satellite} or {@code pass_date}.
+   * @param asArray {@code true} to preserve the value as a primitive array,
+   * or {@code false} to allow conversion to a string or wrapped primitive.
+   *
+   * @return the converted attribute value, or {@code null} if neither
+   * prefixed attribute exists.
+   */
+  private Object getCWAttribute (
+    Variable ncVar,
+    String suffix,
+    boolean asArray
+  ) {
+
+    // Try getting the attribute with the newer cw_ prefix
+    Attribute att = (
+      ncVar == null ?
+      dataset.findGlobalAttribute ("cw_" + suffix) :
+      ncVar.findAttribute ("cw_" + suffix)
+    );
+
+    // Try getting the attribute with the legacy cw: prefix
+    if (att == null) {
+      att = (ncVar == null ?
+        dataset.findGlobalAttribute ("cw:" + suffix) :
+        ncVar.findAttribute ("cw:" + suffix));
+    } // if
+
+    return (convertAttributeValue (att, asArray));
+
+  } // getCWAttribute
+
+  ////////////////////////////////////////////////////////////
+
+  /**
    * Gets the CoastWatch HDF metadata version for this dataset.
    *
    * @return the metadata version.  If no metadata attribute can be found,
@@ -161,8 +213,7 @@ public class CWCFNCReader
     // Get metadata attribute
     // ----------------------
     try {
-      String att = 
-        dataset.findGlobalAttribute ("cw:cwhdf_version").getStringValue();
+      String att = (String) getCWAttribute (null, "cwhdf_version", false);
       return (Double.parseDouble (att));
     } // try
     catch (Exception e) {
@@ -178,10 +229,10 @@ public class CWCFNCReader
 
     // Get simple attributes
     // ---------------------
-    String sat = (String) getAttribute ("cw:satellite");
-    String sensor = (String) getAttribute ("cw:sensor");
+    String sat = (String) getCWAttribute (null, "satellite", false);
+    String sensor = (String) getCWAttribute (null, "sensor", false);
     String source = (String) getAttribute ("source");
-    String origin = (String) getAttribute ("cw:origin");
+    String origin = (String) getCWAttribute (null, "origin", false);
     String institution = (String) getAttribute ("institution");
     if (origin == null) origin = institution;
     if (origin == null) origin = "Unknown";
@@ -218,10 +269,10 @@ public class CWCFNCReader
 
     // Read data
     // ---------
-    int[] passDateArray = (int[]) getAttributeAsArray ("cw:pass_date");
-    double[] startTimeArray = (double[]) getAttributeAsArray ("cw:start_time");
+    int[] passDateArray = (int[]) getCWAttribute (null, "pass_date", true);
+    double[] startTimeArray = (double[]) getCWAttribute (null, "start_time", true);
     int periods = passDateArray.length;
-    double[] extentArray = (double[]) getAttributeAsArray ("cw:temporal_extent");
+    double[] extentArray = (double[]) getCWAttribute (null, "temporal_extent", true);
     if (extentArray == null) extentArray = new double[periods];
     if (passDateArray.length != startTimeArray.length ||
       startTimeArray.length != extentArray.length)
@@ -250,7 +301,7 @@ public class CWCFNCReader
     // -------------------
     double version = getMetaVersion();
     String type;
-    //if (version >= 3) type = (String) getAttribute ("cw:projection");
+    //if (version >= 3) type = (String) getAttribute ("cw_projection");
     if (version >= 3) type = "mapped";
     else type = MapProjection.DESCRIPTION;
 
@@ -260,15 +311,15 @@ public class CWCFNCReader
 
       // Get GCTP parameters
       // -------------------
-      int system = ((Integer) getAttribute ("cw:gctp_sys")).intValue();
-      int zone = ((Integer) getAttribute ("cw:gctp_zone")).intValue();
-      double[] parameters = (double[]) getAttribute ("cw:gctp_parm");
-      int spheroid = ((Integer) getAttribute ("cw:gctp_datum")).intValue();
+      int system = ((Integer) getCWAttribute (null, "gctp_sys", false)).intValue();
+      int zone = ((Integer) getCWAttribute (null, "gctp_zone", false)).intValue();
+      double[] parameters = (double[]) getCWAttribute (null, "gctp_parm", true);
+      int spheroid = ((Integer) getCWAttribute (null, "gctp_datum", false)).intValue();
 
       // Get affine transform
       // --------------------
       AffineTransform affine;
-      double[] matrix = (double[]) getAttribute ("cw:et_affine");
+      double[] matrix = (double[]) getCWAttribute (null, "et_affine", true);
       if (version >= 3)
         affine = new AffineTransform (matrix);
       else {
@@ -508,7 +559,7 @@ public class CWCFNCReader
     // -------------------------------------
     int digits = -1;
     try { 
-      digits = ((Integer) getAttribute (var, "cw:fraction_digits")).intValue();
+      digits = ((Integer) getCWAttribute (var, "fraction_digits", false)).intValue();
     } // try
     catch (Exception e) { }
 
@@ -552,7 +603,7 @@ public class CWCFNCReader
     AffineTransform nav = null;
     if (rank == 2) {
       try { 
-        double[] matrix  = (double[]) getAttribute (var, "cw:nav_affine");
+        double[] matrix  = (double[]) getCWAttribute (var, "nav_affine", true);
         nav = new AffineTransform (matrix);
       } // try
       catch (Exception e) { }

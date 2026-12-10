@@ -1067,7 +1067,7 @@ public class CFNCWriter
     for (String attName : attributeArray) {
       String attValue = (String) info.getMetadataMap().get (attName);
       if (attValue != null)
-        ncFileWriter.addGroupAttribute (root, new Attribute ("cw:" + attName, attValue));
+        ncFileWriter.addGroupAttribute (root, new Attribute ("cw_" + attName, attValue));
     } // for
 
     // Copy polygon points
@@ -1077,9 +1077,9 @@ public class CFNCWriter
     double[] lonPoints = 
       (double[]) info.getMetadataMap().get ("polygon_longitude"); 
     if (latPoints != null && lonPoints != null) {
-      ncFileWriter.addGroupAttribute (root, new Attribute ("cw:polygon_latitude",
+      ncFileWriter.addGroupAttribute (root, new Attribute ("cw_polygon_latitude",
         Array.factory (DataType.DOUBLE, new int[] {latPoints.length}, latPoints)));
-      ncFileWriter.addGroupAttribute (root, new Attribute ("cw:polygon_longitude",
+      ncFileWriter.addGroupAttribute (root, new Attribute ("cw_polygon_longitude",
         Array.factory (DataType.DOUBLE, new int[] {lonPoints.length}, lonPoints)));
     } // if
 
@@ -1256,7 +1256,7 @@ public class CFNCWriter
       if (!nav.isIdentity()) {
         double[] matrix = new double[6];
         nav.getMatrix (matrix); 
-        ncFileWriter.addVariableAttribute (ncVar, new Attribute ("cw:nav_affine",
+        ncFileWriter.addVariableAttribute (ncVar, new Attribute ("cw_nav_affine",
           Array.factory (DataType.DOUBLE, new int[] {6}, matrix)));
       } // if
     } // if

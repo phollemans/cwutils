@@ -1239,7 +1239,7 @@ public class CFNC4Writer
     for (String attName : attributeArray) {
       String attValue = (String) info.getMetadataMap().get (attName);
       if (attValue != null)
-        root.addAttribute ("cw:" + attName, NhVariable.TP_STRING_VAR, attValue);
+        root.addAttribute ("cw_" + attName, NhVariable.TP_STRING_VAR, attValue);
     } // for
 
     // Copy polygon points
@@ -1249,8 +1249,8 @@ public class CFNC4Writer
     double[] lonPoints = 
       (double[]) info.getMetadataMap().get ("polygon_longitude"); 
     if (latPoints != null && lonPoints != null) {
-      root.addAttribute ("cw:polygon_latitude", NhVariable.TP_DOUBLE, latPoints);
-      root.addAttribute ("cw:polygon_longitude", NhVariable.TP_DOUBLE, lonPoints);
+      root.addAttribute ("cw_polygon_latitude", NhVariable.TP_DOUBLE, latPoints);
+      root.addAttribute ("cw_polygon_longitude", NhVariable.TP_DOUBLE, lonPoints);
     } // if
 
   } // writeCWInfo
@@ -1459,7 +1459,7 @@ public class CFNC4Writer
       if (!nav.isIdentity()) {
         double[] matrix = new double[6];
         nav.getMatrix (matrix); 
-        ncVar.addAttribute ("cw:nav_affine", NhVariable.TP_DOUBLE, matrix);
+        ncVar.addAttribute ("cw_nav_affine", NhVariable.TP_DOUBLE, matrix);
       } // if
     } // if
 
