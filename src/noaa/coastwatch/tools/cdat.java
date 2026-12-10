@@ -997,30 +997,15 @@ public final class cdat extends JFrame {
    */
   private void updateEnabled () {
 
-    // Update toolbars
-    // ---------------
+    // Enable / disable the toolbar buttons and menu items to properly 
+    // reflect if we have at least one open tab or no open tabs
     boolean enabled = (tabbedPane.getTabCount() != 0);
-//    interfaceChooser.setEnabled (enabled);
-    // fileChooser.setClosable (enabled);
-    // fileChooser.setSavable (enabled);
-    // fileChooser.setInfo (enabled);
-//    viewChooser.setEnabled (enabled);
-
     fileCloseAction.setEnabled (enabled);
     fileExportAction.setEnabled (enabled);
     fileInfoAction.setEnabled (enabled);
     controlsAction.setEnabled (enabled);
     for (var button : toolBarButtons) button.setEnabled (enabled);
-
-
-    // Update menu items
-    // -----------------
     for (JMenuItem item : menuItemDisableList) item.setEnabled (enabled);
-
-    // Update interaction mode
-    // -----------------------
-    for (int i = 0; i < tabbedPane.getTabCount(); i++)
-      getAnalysisPanelAt (i).resetInteraction();
 
   } // updateEnabled
 
