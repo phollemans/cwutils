@@ -26,6 +26,7 @@ package noaa.coastwatch.io;
 // Imports
 // -------
 import java.io.IOException;
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -126,21 +127,15 @@ public abstract class NCReader
     
       isClosed = true;
 
-      // Open network dataset
-      // --------------------
-      isNetwork = name.startsWith ("http://");
-      if (isNetwork) {
-        dataset = datasetCache.get (name);
-        if (dataset == null) {
-          dataset = NetcdfDataset.openDataset (name);
-          datasetCache.put (name, dataset);
-        } // if
-      } // if
+      // Try getting the file from the dataset cache
+      dataset = datasetCache.get (name);
+      if (dataset != null) isNetwork = true;
 
-      // Open local dataset
-      // ------------------
+      // We have a cache miss, so we try explicitly opening the file
       else {
         dataset = NetcdfDataset.openDataset (name);
+        isNetwork = !new File (name).isFile();
+        if (isNetwork) datasetCache.put (name, dataset);
       } // else
 
       isClosed = false;

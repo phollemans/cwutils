@@ -30,6 +30,8 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UnsupportedEncodingException;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
@@ -194,6 +196,30 @@ public class EarthDataReaderFactory {
 
   ////////////////////////////////////////////////////////////
 
+  /**
+   * Determines if a data source has a URI scheme.  Single-character
+   * schemes are treated as Windows drive letters rather than URI schemes.
+   *
+   * @param source the data source to check.
+   *
+   * @return true if the source has a URI scheme.
+   */
+  private static boolean hasScheme (String source) {
+
+    try {
+      String scheme = new URI (source).getScheme();
+
+      // A single letter may be a Windows drive name such as C:
+      return (scheme != null && scheme.length() > 1);
+    }
+    catch (URISyntaxException e) {
+      return false;
+    }
+
+  } // hasScheme
+
+  ////////////////////////////////////////////////////////////
+
   /** 
    * Creates an earth data reader object.
    *
@@ -212,13 +238,8 @@ public class EarthDataReaderFactory {
     String file
   ) throws IOException {
 
-    // Check for a network file
-    // ------------------------
-    boolean isNetwork = file.startsWith ("http://") || file.startsWith ("https://");
-
     // Check file exists and is readable
-    // ---------------------------------
-    if (!isNetwork) {
+    if (!hasScheme (file)) {
       File f = new File (file);
       if (!f.canRead ()) throw new FileNotFoundException ("Cannot open " + 
         file);
