@@ -16,7 +16,45 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%% NEW VERSION %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\subsection*{Version 4.2.0 -- July 2026}
+\subsection*{Version 4.2.5 -- December 2026}
+
+\subsubsection*{\bigicon{box_software} Updates}
+
+\begin{itemize}
+
+\item CoastWatch metadata in NetCDF files is now read with either the
+{\tt cw:} or {\tt cw\_} attribute prefix, and written using {\tt cw\_}.  The new
+{\tt cw\_} prefix conforms to attribute names as specified by the CF metadata
+convention and used by ERDDAP servers.
+
+\item A native macOS installer is now available for Apple Silicon Macs,
+with native HDF libraries and a bundled Java VM. The Intel Mac installer
+is still available.
+
+\item Installation packages with bundled Java now use Adoptium Java
+17.0.21.1.
+
+\item The user's guide PDF build now resolves bibliography references
+and fixes page anchors. Long examples in the {\em cwanimate} manual page
+were wrapped to fit the page.
+
+\end{itemize}
+
+\subsubsection*{\bigicon{bug_yellow} Bug fixes}
+
+\begin{itemize}
+
+\item Opening a remote NetCDF file is faster because successive readers
+reuse the same open dataset when identifying its format. This also applies
+to files accessed over HTTPS.
+
+\item Opening a new file in CDAT preserves the interaction mode in other
+file tabs, so panning remains available.
+
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% NEW VERSION %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \subsection*{Version 4.2.0 -- July 2026 (internal release)}
 
 \subsubsection*{\bigicon{box_software} Updates}
