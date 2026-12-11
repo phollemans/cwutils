@@ -142,8 +142,18 @@
 
   <target name="guide" depends="guide-version"
     description="Creates user's guide in doc/users_guide/">
-    <exec executable="pdflatex" dir="doc/users_guide">
-      <arg line="cwutils_users_guide.tex"/>
+    <!-- Generate citation data, build the bibliography, then resolve references. -->
+    <exec executable="pdflatex" dir="doc/users_guide" failonerror="true">
+      <arg line="-interaction=nonstopmode -halt-on-error cwutils_users_guide.tex"/>
+    </exec>
+    <exec executable="bibtex" dir="doc/users_guide" failonerror="true">
+      <arg value="cwutils_users_guide"/>
+    </exec>
+    <exec executable="pdflatex" dir="doc/users_guide" failonerror="true">
+      <arg line="-interaction=nonstopmode -halt-on-error cwutils_users_guide.tex"/>
+    </exec>
+    <exec executable="pdflatex" dir="doc/users_guide" failonerror="true">
+      <arg line="-interaction=nonstopmode -halt-on-error cwutils_users_guide.tex"/>
     </exec>
   </target>
 

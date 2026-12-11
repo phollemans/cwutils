@@ -252,7 +252,8 @@ import java.util.logging.Level;
  *   [INFO] Accessing time series of inputs dineof/B2024001_A1_WW00_chlora.nc ...
  *   [INFO] Found time axis for animation with 299 steps
  *   [INFO] Creating animation of chlor_a with axes:
- *   [INFO] time (milliseconds since 1970-01-01T00:00:00Z): [0 -> 298] = 2024-01-01T12:00:00Z -> 2024-12-16T12:00:00Z
+ *   [INFO] time (milliseconds since 1970-01-01T00:00:00Z): [0 -> 298] = 
+ *     2024-01-01T12:00:00Z -> 2024-12-16T12:00:00Z
  *   [INFO] Centering output on 24.7000 N, 87.7000 W
  *   [INFO] Setting data view to zoom level 5, 4.8919696875 km/pixel
  *   [INFO] Encoding frame [1/299]: 2024-01-01T12:00:00Z
@@ -269,10 +270,13 @@ import java.util.logging.Level;
  * <pre>
  *   cwanimate -v --zoom 20.6/-156.9/L7 --axis time_baseline/0/300 
  *     --variable chlor_a --colormap NCCOS-chla/0.01/1/log 
- *     https://coastwatch.noaa.gov/thredds/dodsC/CoastWatch/VIIRS/npp/chlora/WeeklySector/UY00 output_chlor_a_hawaii.mp4
- *   [INFO] Accessing single input https://coastwatch.noaa.gov/thredds/dodsC/CoastWatch/VIIRS/npp/chlora/WeeklySector/UY00
+ *     https://coastwatch.noaa.gov/thredds/dodsC/CoastWatch/VIIRS/npp/chlora/
+ *     WeeklySector/UY00 output_chlor_a_hawaii.mp4
+ *   [INFO] Accessing single input https://coastwatch.noaa.gov/thredds/dodsC/
+ *     CoastWatch/VIIRS/npp/chlora/WeeklySector/UY00
  *   [INFO] Creating animation of chlor_a with axes:
- *   [INFO] time_baseline (milliseconds since 1970-01-01T00:00:00Z): [0 -> 300] = 2024-10-27T12:00:00Z -> 2025-09-12T12:00:00Z
+ *   [INFO] time_baseline (milliseconds since 1970-01-01T00:00:00Z): [0 -> 300] = 
+ *     2024-10-27T12:00:00Z -> 2025-09-12T12:00:00Z
  *   [INFO] altitude (m): [0] = 0.0
  *   [INFO] Centering output on 20.6000 N, 156.9000 W
  *   [INFO] Setting data view to zoom level 7, 1.222992421875 km/pixel
@@ -297,7 +301,8 @@ import java.util.logging.Level;
  *   [INFO] Accessing single input CW_BLENDED_NIGHT_SST_cwblendednightsst.nc4
  *   [INFO] Found time axis for animation with 331 steps
  *   [INFO] Creating animation of sst_analysis_night_only with axes:
- *   [INFO] time (milliseconds since 1970-01-01T00:00:00Z): [0 -> 330] = 2024-01-01T00:00:00Z -> 2024-12-16T00:00:00Z
+ *   [INFO] time (milliseconds since 1970-01-01T00:00:00Z): [0 -> 330] = 
+ *     2024-01-01T00:00:00Z -> 2024-12-16T00:00:00Z
  *   [INFO] Centering output on 24.7000 N, 87.7000 W
  *   [INFO] Setting data view to zoom level 6, 2.44598484375 km/pixel
  *   [INFO] Encoding frame [1/331]: 2024-01-01T00:00:00Z
