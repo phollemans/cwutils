@@ -32,7 +32,7 @@
         <entry>toolsUI-*</entry>
       </macSearchedJars>
     </codeSigning>
-    <jreBundles jdkProviderId="AdoptOpenJDK" release="17/jdk-17.0.19+10" />
+    <jreBundles jdkProviderId="Adoptium" release="17/jdk-17.0.21.1+2" />
   </application>
   <files>
     <mountPoints>
@@ -2036,6 +2036,7 @@ if (context.isUnattended()) {
   <mediaSets>
     <windows name="windows64" id="278" installDir="CoastWatch Utilities" overridePrincipalLanguage="true" architecture="64">
       <exclude>
+        <entry location="lib/native/macosx_arm64" />
         <entry location="lib/native/macosx_x86_64" />
         <entry location="lib/native/linux_x86_64" />
         <entry location="lib/native/windows_x86" />
@@ -2053,6 +2054,7 @@ if (context.isUnattended()) {
     </windows>
     <windowsArchive name="windows64 (zip)" id="1656" architecture="64">
       <exclude>
+        <entry location="lib/native/macosx_arm64" />
         <entry location="lib/native/macosx_x86_64" />
         <entry location="lib/native/linux_x86_64" />
         <entry location="lib/native/windows_x86" />
@@ -2068,6 +2070,7 @@ if (context.isUnattended()) {
     </windowsArchive>
     <unixArchive name="linux64 (tgz)" id="288" installDir="${compiler:baseInstallDir}" overridePrincipalLanguage="true">
       <exclude>
+        <entry location="lib/native/macosx_arm64" />
         <entry location="lib/native/linux_x86" />
         <entry location="lib/native/macosx_x86" />
         <entry location="lib/native/macosx_x86_64" />
@@ -2085,6 +2088,7 @@ if (context.isUnattended()) {
     </unixArchive>
     <unixArchive name="linux64novm (tgz)" id="710" installDir="${compiler:baseInstallDir}" overridePrincipalLanguage="true">
       <exclude>
+        <entry location="lib/native/macosx_arm64" />
         <entry location="lib/native/linux_x86" />
         <entry location="lib/native/macosx_x86" />
         <entry location="lib/native/macosx_x86_64" />
@@ -2104,6 +2108,7 @@ if (context.isUnattended()) {
     </unixArchive>
     <macosFolder name="macosx64 (dmg)" id="276" installDir="CoastWatch Utilities" overridePrincipalLanguage="true" volumeName="${compiler:sys.fullName} ${compiler:sys.version}" architecture="amd64">
       <exclude>
+        <entry location="lib/native/macosx_arm64" />
         <entry location="lib/native/linux_x86_64" />
         <entry location="lib/native/windows_x86_64" />
         <entry location="lib/native/windows_x86" />
@@ -2118,8 +2123,27 @@ if (context.isUnattended()) {
         <variable name="nativeLibOption" value="-Djava.library.path=$app_home/lib/native/${compiler:libDir}" />
       </variables>
     </macosFolder>
+    <macosFolder name="macosxarm64 (dmg)" id="1683" installDir="CoastWatch Utilities" overridePrincipalLanguage="true" volumeName="${compiler:sys.fullName} ${compiler:sys.version}">
+      <exclude>
+        <entry location="lib/native/macosx_x86_64" />
+        <entry location="lib/native/linux_x86_64" />
+        <entry location="lib/native/windows_x86_64" />
+        <entry location="lib/native/windows_x86" />
+      </exclude>
+      <variables>
+        <variable name="vmLafOptions" value="-Dapple.laf.useScreenMenuBar=true -Dapple.awt.brushMetalLook=true" />
+        <variable name="osName" value="macosx" />
+        <variable name="arch" value="arm64" />
+        <variable name="vmOptionsFile" value="${HOME}/Library/Application Support/CoastWatch/cwutils.vmoptions" />
+        <variable name="cdatExecutable" value="CoastWatch Data Analysis Tool" />
+        <variable name="cwmasterExecutable" value="CoastWatch Master Tool" />
+        <variable name="nativeLibOption" value="-Djava.library.path=$app_home/lib/native/${compiler:libDir}" />
+      </variables>
+      <jreBundle platform="macos-aarch64" />
+    </macosFolder>
     <unixArchive name="macosx64 (tgz)" id="528" installDir="${compiler:baseInstallDir}" overridePrincipalLanguage="true">
       <exclude>
+        <entry location="lib/native/macosx_arm64" />
         <entry location="lib/native/linux_x86" />
         <entry location="lib/native/linux_x86_64" />
         <entry location="lib/native/solaris_sparc" />
@@ -2139,6 +2163,7 @@ if (context.isUnattended()) {
     </unixArchive>
     <linuxDeb name="linux64 (deb)" id="1680" description="CoastWatch Utilities Software" maintainerEmail="coastwatch.info@noaa.gov" architectureSet="true" architecture="amd64">
       <exclude>
+        <entry location="lib/native/macosx_arm64" />
         <entry location="lib/native/macosx_x86_64" />
         <entry location="lib/native/windows_x86_64" />
         <entry location="lib/native/windows_x86" />
@@ -2156,5 +2181,6 @@ if (context.isUnattended()) {
     <mediaSet refId="288" />
     <mediaSet refId="710" />
     <mediaSet refId="276" />
+    <mediaSet refId="1683" />
   </buildIds>
 </install4j>

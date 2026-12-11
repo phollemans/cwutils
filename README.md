@@ -71,7 +71,9 @@ license generously donated by ej-technologies.  To create packages using Ant:
 * Modify the pkg.dir path to your preferred package destination.
 * Type `ant packages` to build the default packages: Linux, Windows, and Mac installations.
 * Type `ant packages -Dbuilds=IDS` where IDS is a list of comma-separated package IDs that you want: linux64, linux64.novm, 
-windows64, or macosx64.
+windows64, macosx64 (Intel Mac), or macosxarm64 (Apple Silicon Mac).
+* Type `ant mac-arm64` to build only the Apple Silicon DMG. It uses the libraries in
+`lib/native/macosx_arm64` and bundles an arm64 Java runtime.
 
 # Support
 

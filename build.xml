@@ -191,8 +191,8 @@
 
   <!-- Define package targets -->
   <!-- ********************** -->
-  <property name="builds.default" value="linux64,linux64.novm,linux64.deb,windows64,macosx64"/>
-  <property name="builds.all" value="linux64,linux64.novm,linux64.deb,windows64,macosx64"/>
+  <property name="builds.default" value="linux64,linux64.novm,linux64.deb,windows64,macosx64,macosxarm64"/>
+  <property name="builds.all" value="linux64,linux64.novm,linux64.deb,windows64,macosx64,macosxarm64"/>
   <property name="build.id.linux64" value="288"/>
   <property name="build.id.linux64.novm" value="710"/>
   <property name="build.id.linux64.deb" value="1680"/>
@@ -200,6 +200,7 @@
   <property name="build.id.windows64.zip" value="1656"/>
   <property name="build.id.macosx64" value="276"/>
   <property name="build.id.macosx64.tgz" value="528"/>
+  <property name="build.id.macosxarm64" value="1683"/>
 
   <target name="packages-help" description="Lists packages available to build">
     <echo>Default build set: ${builds.default}</echo>
@@ -223,6 +224,13 @@
     description="Creates the macOS X .dmg package">
     <antcall target="packages">
       <param name="builds" value="macosx64"/>
+    </antcall>
+  </target>
+
+  <target name="mac-arm64"
+    description="Creates the macOS X Apple Silicon .dmg package">
+    <antcall target="packages">
+      <param name="builds" value="macosxarm64"/>
     </antcall>
   </target>
 
