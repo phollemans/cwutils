@@ -40,7 +40,7 @@ public final class cwtools {
 
     var usageList = List.of (
       cdat.getUsage(),
-      cwagent.getUsage(),
+//      cwagent.getUsage(),
       cwangles.getUsage(),
       cwanimate.getUsage(),
       cwautonav.getUsage(),

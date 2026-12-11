@@ -99,7 +99,6 @@
           <entry location="bin/cwgscript" fileType="launcher" />
           <entry location="bin/cwtools" fileType="launcher" />
           <entry location="bin/cwtccorrect" fileType="launcher" />
-          <entry location="bin/cwagent" fileType="launcher" />
           <entry location="doc/man" />
           <entry location="doc/html" />
         </include>
@@ -473,21 +472,6 @@
     <launcher name="cwtccorrect" id="1658" excludeFromMenu="false">
       <executable name="cwtccorrect" executableDir="bin" redirectStderr="false" executableMode="console" changeWorkingDirectory="false" />
       <java mainClass="noaa.coastwatch.tools.cwtccorrect" vmParameters="-Djava.awt.headless=true ${compiler:vm32BitOption} ${compiler:vmLogOptions} ${compiler:nativeLibOption}">
-        <classPath>
-          <directory location="extensions" failOnError="false" />
-          <scanDirectory location="lib/java" failOnError="false" />
-          <scanDirectory location="lib/java/depend" failOnError="false" />
-          <directory location="data" failOnError="false" />
-        </classPath>
-        <nativeLibraryDirectories>
-          <directory name="lib/native/${compiler:libDir}" />
-        </nativeLibraryDirectories>
-      </java>
-      <vmOptionsFile mode="none" />
-    </launcher>
-    <launcher name="cwagent" id="1681" excludeFromMenu="false">
-      <executable name="cwagent" executableDir="bin" redirectStderr="false" executableMode="console" changeWorkingDirectory="false" />
-      <java mainClass="noaa.coastwatch.tools.cwagent" vmParameters="-Djava.awt.headless=true ${compiler:vm32BitOption} ${compiler:vmLogOptions} ${compiler:nativeLibOption}">
         <classPath>
           <directory location="extensions" failOnError="false" />
           <scanDirectory location="lib/java" failOnError="false" />
